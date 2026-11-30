@@ -1,4 +1,4 @@
-# Pruebas REST del CRUD Persona (NestJS debe estar ejecutándose: cd backend; npm run start:dev)
+﻿# Pruebas REST del CRUD Persona (NestJS debe estar ejecutándose: cd backend; npm run start:dev)
 
 # POST: crear persona
 $persona = @{
