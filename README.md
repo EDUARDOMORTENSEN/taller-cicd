@@ -36,6 +36,7 @@ npm run start:dev
 
 # 4. Pruebas (en otra terminal, desde la raíz)
 ./pruebas/pruebas-persona.ps1
+./pruebas/pruebas-rol.ps1
 ```
 
 ## Endpoints
@@ -47,6 +48,11 @@ npm run start:dev
 | GET    | /persona/:id    | Consulta por UUID                 | 200, 400, 404   |
 | PATCH  | /persona/:id    | Actualiza campos parciales        | 200, 400, 404   |
 | DELETE | /persona/:id    | Elimina la persona                | 200, 400, 404   |
+| POST   | /rol            | Crea un rol                       | 201, 400, 409   |
+| GET    | /rol            | Lista roles                       | 200             |
+| GET    | /rol/:id        | Consulta por UUID                 | 200, 400, 404   |
+| PATCH  | /rol/:id        | Actualiza campos parciales        | 200, 400, 404, 409 |
+| DELETE | /rol/:id        | Elimina el rol                    | 200, 400, 404   |
 
 ## Credenciales provisionales
 
@@ -57,4 +63,4 @@ npm run start:dev
 
 ## Siguiente incremento
 
-CRUD de `rol` (resource, entidad, DTO, service, controller y pruebas), luego `usuario` y `usuario_rol`.
+CRUD de `usuario` y `usuario_rol`; después interfaz y flujo CI/CD.
