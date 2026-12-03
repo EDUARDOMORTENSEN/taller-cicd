@@ -37,6 +37,13 @@ npm run start:dev
 # 4. Pruebas (en otra terminal, desde la raíz)
 ./pruebas/pruebas-persona.ps1
 ./pruebas/pruebas-rol.ps1
+./pruebas/pruebas-usuario.ps1
+./pruebas/pruebas-usuario-rol.ps1
+
+# 5. Pruebas unitarias (no requieren PostgreSQL)
+cd backend
+npm test
+npm run test:cov
 ```
 
 ## Endpoints
@@ -53,6 +60,16 @@ npm run start:dev
 | GET    | /rol/:id        | Consulta por UUID                 | 200, 400, 404   |
 | PATCH  | /rol/:id        | Actualiza campos parciales        | 200, 400, 404, 409 |
 | DELETE | /rol/:id        | Elimina el rol                    | 200, 400, 404   |
+| POST   | /usuario        | Crea un usuario (contraseña cifrada con scrypt) | 201, 400, 404, 409 |
+| GET    | /usuario        | Lista usuarios (sin password_hash) | 200            |
+| GET    | /usuario/:id    | Consulta por UUID                 | 200, 400, 404   |
+| PATCH  | /usuario/:id    | Actualiza datos o contraseña      | 200, 400, 404, 409 |
+| DELETE | /usuario/:id    | Elimina (409 si tiene roles)      | 200, 400, 404, 409 |
+| POST   | /usuario-rol    | Asigna un rol a un usuario        | 201, 400, 404, 409 |
+| GET    | /usuario-rol?id_usuario= | Lista asignaciones (filtro opcional) | 200   |
+| GET    | /usuario-rol/:id | Consulta por UUID                | 200, 400, 404   |
+| PATCH  | /usuario-rol/:id | Activa / desactiva la asignación | 200, 400, 404   |
+| DELETE | /usuario-rol/:id | Elimina la asignación            | 200, 400, 404   |
 
 ## Credenciales provisionales
 
@@ -63,4 +80,4 @@ npm run start:dev
 
 ## Siguiente incremento
 
-CRUD de `usuario` y `usuario_rol`; después interfaz y flujo CI/CD.
+Interfaz de usuario y flujo CI/CD.

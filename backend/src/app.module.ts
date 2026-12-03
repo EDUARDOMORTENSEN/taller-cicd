@@ -6,6 +6,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PersonaModule } from './persona/persona.module.js';
 import { RolModule } from './rol/rol.module.js';
+import { UsuarioModule } from './usuario/usuario.module.js';
+import { UsuarioRolModule } from './usuario-rol/usuario-rol.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -28,6 +30,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         password: config.get<string>('POSTGRES_PASSWORD'),
         database: config.get<string>('DB_NAME', 'biblioteca_db'),
         autoLoadEntities: true,
+        // La sesión trabaja en UTC: CURRENT_TIMESTAMP se guarda en UTC sin importar la zona del servidor
+        extra: { options: '-c timezone=UTC' },
         // Las tablas ya se crearon con SQL (database/01_schema.sql): TypeORM no las modifica
         synchronize: false,
       }),
@@ -40,6 +44,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PersonaModule,
     RolModule,
+    UsuarioModule,
+    UsuarioRolModule,
   ],
   controllers: [AppController],
   providers: [AppService],

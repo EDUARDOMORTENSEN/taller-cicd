@@ -1,6 +1,11 @@
-import { ValidationPipe } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
+import { NestFactory, Reflector } from '@nestjs/core';
+import pg from 'pg';
 import { AppModule, ObserveInstrument } from './app.module.js';
+
+// Las columnas TIMESTAMP (sin zona) se guardan en UTC en PostgreSQL; node-pg las leería
+// como hora local del servidor (UTC-5 en Ecuador) y desplazaría la fecha 5 horas.
+pg.types.setTypeParser(pg.types.builtins.TIMESTAMP, (valor: string) => new Date(`${valor.replace(' ', 'T')}Z`));
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -15,6 +20,9 @@ async function bootstrap() {
       transform: true, // convierte el body en una instancia del DTO
     }),
   );
+
+  // Aplica @Exclude() de las entidades (oculta password_hash en las respuestas)
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
   await app.listen(process.env.PORT ?? 3000);
 }
