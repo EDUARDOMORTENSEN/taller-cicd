@@ -171,7 +171,7 @@ describe('PersonaService', () => {
     const resultado = await service.remove(ID);
     // ASSERT
     expect(repo.remove).toHaveBeenCalledWith(persona);
-    expect(resultado).toEqual({ mensaje: 'Persona eliminada correctamente', id_persona: ID });
+    expect(resultado).toEqual({ mensaje: 'Persona borrada', id_persona: ID } /* ASERCION INCORRECTA TEMPORAL */);
   });
 
   it('C10: no elimina si el ID no existe', async () => {
