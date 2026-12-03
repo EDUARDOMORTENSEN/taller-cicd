@@ -10,14 +10,15 @@ import { PersonaService } from './persona.service.js';
 
 // b) Repositorio simulado: sustituye a Repository<Persona> de TypeORM.
 //    Incluye los métodos que usa PersonaService: create, save, find, findOneBy, remove y merge.
-type RepoMock = {
-  create: jest.Mock<(dto: Partial<Persona>) => Persona>;
-  save: jest.Mock<(p: Persona) => Promise<Persona>>;
-  find: jest.Mock<(opts?: unknown) => Promise<Persona[]>>;
-  findOneBy: jest.Mock<(where: unknown) => Promise<Persona | null>>;
-  remove: jest.Mock<(p: Persona) => Promise<Persona>>;
-  merge: jest.Mock<(p: Persona, dto: Partial<Persona>) => Persona>;
+type RepoFns = {
+  create: (dto: Partial<Persona>) => Persona;
+  save: (p: Persona) => Promise<Persona>;
+  find: (opts?: unknown) => Promise<Persona[]>;
+  findOneBy: (where: unknown) => Promise<Persona | null>;
+  remove: (p: Persona) => Promise<Persona>;
+  merge: (p: Persona, dto: Partial<Persona>) => Persona;
 };
+type RepoMock = { [K in keyof RepoFns]: jest.Mock<RepoFns[K]> };
 
 // Error que PostgreSQL devuelve cuando se viola una restricción UNIQUE (código 23505)
 const errorBD = (code: string) =>
@@ -43,13 +44,13 @@ describe('PersonaService', () => {
   // d) beforeEach: funciones simuladas nuevas + módulo de prueba con el repositorio simulado
   beforeEach(async () => {
     repo = {
-      create: jest.fn<RepoMock['create']>(),
-      save: jest.fn<RepoMock['save']>(),
-      find: jest.fn<RepoMock['find']>(),
-      findOneBy: jest.fn<RepoMock['findOneBy']>(),
-      remove: jest.fn<RepoMock['remove']>(),
+      create: jest.fn<RepoFns['create']>(),
+      save: jest.fn<RepoFns['save']>(),
+      find: jest.fn<RepoFns['find']>(),
+      findOneBy: jest.fn<RepoFns['findOneBy']>(),
+      remove: jest.fn<RepoFns['remove']>(),
       // merge copia los campos del DTO sobre la entidad, igual que TypeORM
-      merge: jest.fn<RepoMock['merge']>((p, d) => Object.assign(p, d)),
+      merge: jest.fn<RepoFns['merge']>((p, d) => Object.assign(p, d)),
     };
 
     const module: TestingModule = await Test.createTestingModule({
