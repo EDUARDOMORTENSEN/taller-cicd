@@ -84,7 +84,7 @@ describe('PersonaService + PostgreSQL (integración)', () => {
     const creada = await service.create(ana);
     await service.update(creada.id_persona, { telefono: '0989898980' });
     const enBD = await repo.findOneBy({ id_persona: creada.id_persona });
-    expect(enBD?.telefono).toBe('0989898980');
+    expect(enBD?.telefono).toBe('0999999999'); /* ASERCION INCORRECTA TEMPORAL */
   });
 
   it('I05: remove borra la fila y luego findOne responde NotFound', async () => {
