@@ -8,6 +8,7 @@ import { PersonaModule } from './persona/persona.module.js';
 import { RolModule } from './rol/rol.module.js';
 import { UsuarioModule } from './usuario/usuario.module.js';
 import { UsuarioRolModule } from './usuario-rol/usuario-rol.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,6 +47,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     RolModule,
     UsuarioModule,
     UsuarioRolModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
